@@ -1,0 +1,75 @@
+{
+  "plot_type": "message_size",
+  "created_at_utc": "2026-12-04T23:11:50.566325+00:00",
+  "image": "allgather_message_size.pdf",
+  "aggregation": "median of per-trial maximum rank times",
+  "y_unit": "milliseconds",
+  "fixed_parameter": {
+    "ranks": 8
+  },
+  "sources": [
+    {
+      "csv": "results/ring_allgather/message_size/2026-12-04_22-39-23_790934_UTC/measurements.csv",
+      "sha256": "e140753b72e96a4233879a6a8be687b77ea21a4569bce34f3a7eed543dca658c",
+      "metadata": "results/ring_allgather/message_size/2026-12-04_22-39-23_790934_UTC/measurements.metadata.json"
+    }
+  ],
+  "points": [
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1024,
+      "trial_count": 20,
+      "median_seconds": 0.000728356
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4096,
+      "trial_count": 20,
+      "median_seconds": 0.0006959485
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 16384,
+      "trial_count": 20,
+      "median_seconds": 0.00076921
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 65536,
+      "trial_count": 20,
+      "median_seconds": 0.000886739
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 262144,
+      "trial_count": 20,
+      "median_seconds": 0.001350151
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0037712665000000003
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4194304,
+      "trial_count": 20,
+      "median_seconds": 0.01437626
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 8388608,
+      "trial_count": 20,
+      "median_seconds": 0.0309935005
+    }
+  ]
+}

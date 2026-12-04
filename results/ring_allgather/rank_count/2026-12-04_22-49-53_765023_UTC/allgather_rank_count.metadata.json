@@ -1,0 +1,47 @@
+{
+  "plot_type": "rank_count",
+  "created_at_utc": "2026-12-04T23:11:50.566325+00:00",
+  "image": "allgather_rank_count.pdf",
+  "aggregation": "median of per-trial maximum rank times",
+  "y_unit": "milliseconds",
+  "fixed_parameter": {
+    "input_bytes_per_rank": 1048576
+  },
+  "sources": [
+    {
+      "csv": "results/ring_allgather/rank_count/2026-12-04_22-49-53_765023_UTC/measurements.csv",
+      "sha256": "9f98f2be8c1286a9ae1cc5d7f7b46293dc72320284eeb650c8a3d0786b8fb132",
+      "metadata": "results/ring_allgather/rank_count/2026-12-04_22-49-53_765023_UTC/measurements.metadata.json"
+    }
+  ],
+  "points": [
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.000412513
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0012707025
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0036235755
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.017111833
+    }
+  ]
+}
