@@ -60,7 +60,6 @@ def benchmark_collective(
         original = local_input.clone()
         output = torch.full(output_shape(collective, world_size, size), 255, dtype=torch.uint8)
 
-        # Verify this exact message size before warming up or measuring it.
         algorithm(local_input, output)
         assert_collectively(
             collective_errors(
@@ -82,7 +81,6 @@ def benchmark_collective(
             algorithm(local_input, output)
             elapsed_seconds = (perf_counter_ns() - trial_started_ns) / 1_000_000_000
 
-            # Reduction and CSV collection happen after the timer has stopped.
             elapsed_buffer.fill_(elapsed_seconds)
             dist.all_reduce(elapsed_buffer, op=dist.ReduceOp.MAX)
             maximum_seconds = elapsed_buffer.item()

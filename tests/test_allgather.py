@@ -1,4 +1,4 @@
-"""Run with: uv run python -m unittest discover -s tests -v."""
+"""Check registered algorithms across ranks and verify Ring's transfer trace."""
 
 import os
 import subprocess
@@ -60,7 +60,7 @@ class RegisteredAlgorithmTests(unittest.TestCase):
             section = output.split(heading)[1].split("\n\n", 1)[0]
             positions = [section.index(f"  Rank {rank}:") for rank in range(4)]
             self.assertEqual(positions, sorted(positions))
-        # An independent concrete example: rank 0 forwards rank 3's block in round 2.
+        # Rank 0 forwards rank 3's block in round 2.
         second_round = output.split("Round 2/3\n")[1].split("\n\n", 1)[0]
         self.assertIn("send block 3 -> rank 1: [300, 301, 302, 303]", second_round)
         self.assertIn(

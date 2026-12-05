@@ -20,7 +20,7 @@ def format_transfer(
     *,
     block: int | None = None,
 ) -> str:
-    """Use the same direction, peer, block, and value format for all algorithms."""
+    """Format a transfer's direction, peer, optional block owner, and values."""
     arrow = "->" if direction == "send" else "<-"
     block_label = f" block {block}" if block is not None else ""
     return f"{direction}{block_label} {arrow} rank {peer}: {tensor_preview(payload)}"

@@ -1,4 +1,4 @@
-"""AllGather algorithms implemented with point-to-point communication."""
+"""Ring AllGather using nonblocking point-to-point transfers."""
 
 import torch
 import torch.distributed as dist
@@ -11,17 +11,12 @@ from .validation import validate_buffers
 def ring_allgather(
     local_input: torch.Tensor, output: torch.Tensor, *, trace: TraceRecorder | None = None
 ) -> None:
-    """Gather inputs into a preallocated output using the default Gloo group.
+    """Gather equal-sized CPU inputs into a rank-ordered output buffer.
 
-    Each rank must supply a contiguous, one-dimensional CPU input with the
-    same element count and dtype. The contiguous CPU output must have shape
-    (world_size, local_input.numel()) and the same dtype as the input.
-    The input and output buffers must not share memory.
-
-    On return, output[r] contains rank r's input and all requests are complete.
-    Message size is local_input.numel() * local_input.element_size() bytes.
-    Optional tracing records small snapshots without adding communication.
-    Print the recorded trace collectively after this function returns.
+    Inputs are contiguous and one-dimensional, with the same dtype on all ranks.
+    Output is a separate contiguous CPU buffer of the same dtype, with shape
+    (world_size, local_input.numel()). All requests are complete on return.
+    Optional tracing records snapshots without adding communication.
     """
     rank = dist.get_rank()
     world_size = dist.get_world_size()

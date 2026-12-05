@@ -99,8 +99,6 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), original)
 
     def test_real_benchmarks_and_csv_metadata(self) -> None:
-        # Check defaults, multiple sizes, zero warmups, and appending another run.
-        # Algorithm rank coverage belongs to test_allgather.py.
         configurations = [
             (1, [], [1024], 20),
             (2, ["--sizes", "1KiB", "4KiB", "--warmups", "0", "--trials", "3"], [1024, 4096], 3),

@@ -36,5 +36,4 @@ class Algorithm:
         return ranks > 0 and (not self.power_of_two_only or ranks & (ranks - 1) == 0)
 
 
-# Add each implementation in its own module, then register it here.
 ALGORITHMS: dict[str, Algorithm] = {"ring": Algorithm("Ring AllGather", ring_allgather)}

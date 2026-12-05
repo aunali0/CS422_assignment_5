@@ -24,8 +24,7 @@ def assert_collectively(errors: list[str]) -> None:
 
 
 def make_input(source: int, count: int, dtype: torch.dtype, repetition: int = 0) -> torch.Tensor:
-    """Create reproducible input shared by correctness checks and benchmarks."""
-    # Different, reproducible data for every rank and invocation detect stale blocks.
+    """Create per-rank inputs; changed repetitions expose stale output blocks."""
     generator = torch.Generator().manual_seed(2026 + source * 1_000_003 + repetition * 97)
     return torch.randint(0, 251, (count,), dtype=dtype, generator=generator)
 
@@ -67,7 +66,6 @@ def check_collective(specification: Algorithm, *, trace_enabled: bool = True) ->
         raise ValueError(f"{specification.name} does not support {world_size} ranks.")
     algorithm, name, collective = specification.run, specification.name, specification.collective
 
-    # First show a small, predictable example in full.
     local_input = torch.arange(4, dtype=torch.int64) + rank * 100
     original = local_input.clone()
     output = torch.full(output_shape(collective, world_size, 4), -1, dtype=local_input.dtype)

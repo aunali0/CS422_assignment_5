@@ -108,5 +108,3 @@ For Broadcast, the size column denotes the root message size.
 All algorithms use the same concise transfer format and rank-zero
 `PASS: <algorithm>; <rank count> ranks; <details>` summary. Traces show initial
 inputs, each round's transfers, and one verified final result.
-
-Keep this README current when functionality, commands, setup, or conventions change.
