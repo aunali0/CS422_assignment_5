@@ -18,11 +18,16 @@ def format_transfer(
     peer: int,
     payload: torch.Tensor,
     *,
-    block: int | None = None,
+    block: int | list[int] | None = None,
 ) -> str:
-    """Format a transfer's direction, peer, optional block owner, and values."""
+    """Format a transfer's direction, peer, optional block owner(s), and values."""
     arrow = "->" if direction == "send" else "<-"
-    block_label = f" block {block}" if block is not None else ""
+    if block is None:
+        block_label = ""
+    elif isinstance(block, int):
+        block_label = f" block {block}"
+    else:
+        block_label = f" blocks {block}"
     return f"{direction}{block_label} {arrow} rank {peer}: {tensor_preview(payload)}"
 
 

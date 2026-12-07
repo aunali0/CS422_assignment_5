@@ -1,0 +1,114 @@
+{
+  "plot_type": "rank_count",
+  "collective": "allgather",
+  "created_at_utc": "2026-12-07T02:27:20.340390+00:00",
+  "image": "allgather_rank_count.pdf",
+  "aggregation": "median of per-trial maximum rank times",
+  "y_unit": "milliseconds",
+  "fixed_parameter": {
+    "input_bytes_per_rank": 1048576
+  },
+  "sources": [
+    {
+      "csv": "results/recursive_doubling_allgather/rank_count/2026-12-07_02-25-06_551796_UTC/measurements.csv",
+      "sha256": "a40ad9156d035abb907ef2e89c111ba1d50e34e99312f28260ca971c4feb56f1",
+      "metadata": "results/recursive_doubling_allgather/rank_count/2026-12-07_02-25-06_551796_UTC/measurements.metadata.json"
+    },
+    {
+      "csv": "results/ring_allgather/rank_count/2026-12-07_02-24-24_754758_UTC/measurements.csv",
+      "sha256": "0525416f5ad431db74d2c8ec3c892eaa23f3d9a7d987b2626fa41f6e8f51b374",
+      "metadata": "results/ring_allgather/rank_count/2026-12-07_02-24-24_754758_UTC/measurements.metadata.json"
+    },
+    {
+      "csv": "results/swing_allgather/rank_count/2026-12-07_02-25-47_677483_UTC/measurements.csv",
+      "sha256": "b8c89989d9195696ab5175129d533ff163a64aa596af296065cc38978f999d20",
+      "metadata": "results/swing_allgather/rank_count/2026-12-07_02-25-47_677483_UTC/measurements.metadata.json"
+    }
+  ],
+  "points": [
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.001301801
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.003107136
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.010841041499999999
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.042145819
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0013281109999999999
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.003312676
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0125360175
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.051046624
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0014455085
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0037856955
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0119548885
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.041140651
+    }
+  ]
+}

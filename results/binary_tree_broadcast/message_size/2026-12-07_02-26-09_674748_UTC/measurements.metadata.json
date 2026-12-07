@@ -1,0 +1,45 @@
+{
+  "algorithm": "Binary Tree Broadcast",
+  "experiment_type": "message_size",
+  "collective": "broadcast",
+  "csv_file": "measurements.csv",
+  "created_at_utc": "2026-12-07T02:26:09.674748+00:00",
+  "time_unit": "seconds",
+  "input_size_unit": "root message bytes",
+  "completion_time": "maximum elapsed algorithm-call time across ranks",
+  "runs": [
+    {
+      "started_at_utc": "2026-12-07T02:26:09.674748+00:00",
+      "finished_at_utc": "2026-12-07T02:26:28.904946+00:00",
+      "ranks": 8,
+      "input_bytes_per_rank": [
+        1024,
+        4096,
+        16384,
+        65536,
+        262144,
+        1048576,
+        4194304,
+        16777216,
+        67108864
+      ],
+      "warmups_per_size": 5,
+      "trials_per_size": 20,
+      "row_count": 180,
+      "environment": {
+        "os": "Ubuntu 22.04.2 LTS (WSL2)",
+        "logical_cpus": 20,
+        "memory_gib": 15.5,
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.12.15",
+        "pytorch": "2.15.0+cpu",
+        "threads_per_rank": 1,
+        "backend": "gloo",
+        "device": "cpu"
+      },
+      "collective": "broadcast"
+    }
+  ],
+  "updated_at_utc": "2026-12-07T02:26:28.904946+00:00",
+  "csv_sha256": "bf0b1318ae9d8bd82bfd58ae9bbd2c669d592190d66f78e15e6c6ded90b4d173"
+}

@@ -13,6 +13,8 @@ from typing import Literal
 from .ring_allgather import ring_allgather
 from .recursive_allgather import recursive_allgather
 from .swing_allgather import swing_allgather
+from .binary_tree_broadcast import binary_tree_broadcast
+from .binomial_broadcast import binomial_broadcast
 
 Collective = Literal["allgather", "broadcast"]
 COLLECTIVES = ("allgather", "broadcast")
@@ -38,6 +40,12 @@ class Algorithm:
         return ranks > 0 and (not self.power_of_two_only or ranks & (ranks - 1) == 0)
 
 
-ALGORITHMS: dict[str, Algorithm] = {"ring": Algorithm("Ring AllGather", ring_allgather),
-                                    "recursive": Algorithm("Recursive Doubling AllGather", recursive_allgather, power_of_two_only=True),
-                                    "swing": Algorithm("Swing AllGather", swing_allgather, power_of_two_only=True)}
+ALGORITHMS: dict[str, Algorithm] = {
+    "ring": Algorithm("Ring AllGather", ring_allgather),
+    "recursive": Algorithm(
+        "Recursive Doubling AllGather", recursive_allgather, power_of_two_only=True
+    ),
+    "swing": Algorithm("Swing AllGather", swing_allgather, power_of_two_only=True),
+    "binary_tree": Algorithm("Binary Tree Broadcast", binary_tree_broadcast, "broadcast"),
+    "binomial": Algorithm("Binomial Tree Broadcast", binomial_broadcast, "broadcast"),
+}

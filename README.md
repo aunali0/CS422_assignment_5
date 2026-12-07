@@ -1,11 +1,19 @@
 # CS422 Assignment 5
 
-Currently implements **Ring AllGather** using PyTorch's CPU Gloo backend with
-`isend`, `irecv`, and `wait`. Includes a basic communication check and correctness
-tests across 1, 2, 3, 4, and 8 ranks, covering empty inputs through 8 MiB per rank,
-multiple data types, buffer reuse, and invalid buffers.
-Recursive doubling, Swing, binary-tree Broadcast, and binomial-tree Broadcast
-remain to be implemented by the group.
+Implements five collectives with PyTorch's CPU Gloo backend using only `isend`,
+`irecv`, and `wait`:
+
+| Key | Algorithm | Module | Ranks |
+| --- | --- | --- | --- |
+| `ring` | Ring AllGather | [ring_allgather.py](algorithms/ring_allgather.py) | any |
+| `recursive` | Recursive Doubling AllGather | [recursive_allgather.py](algorithms/recursive_allgather.py) | power of two |
+| `swing` | Swing AllGather | [swing_allgather.py](algorithms/swing_allgather.py) | power of two |
+| `binary_tree` | Binary Tree Broadcast (root 0) | [binary_tree_broadcast.py](algorithms/binary_tree_broadcast.py) | any |
+| `binomial` | Binomial Tree Broadcast (root 0) | [binomial_broadcast.py](algorithms/binomial_broadcast.py) | any |
+
+Includes a basic communication check and correctness tests for every algorithm
+across 1, 2, 3, 4, and 8 ranks (where supported), covering empty inputs through
+8 MiB, multiple data types, buffer reuse, and invalid buffers.
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Install dependencies:
 
@@ -19,14 +27,15 @@ An **argparse CLI** explains the available checks and options:
 uv run python main.py --help
 ```
 
-Run a basic neighbor exchange or Ring AllGather with local processes:
+Run a basic neighbor exchange or an algorithm check with local processes:
 
 ```bash
 # Basic communication check with two ranks
 uv run torchrun --standalone --nproc-per-node=2 main.py --check gloo
 
-# Ring AllGather trace and correctness checks with four ranks
+# Trace and correctness checks with four ranks (any key from the table above)
 uv run torchrun --standalone --nproc-per-node=4 main.py --check ring
+uv run torchrun --standalone --nproc-per-node=4 main.py --check binomial
 ```
 
 Checks print a compact transfer trace and a test summary. Add `--no-trace` to
@@ -36,7 +45,7 @@ show only the summary. Run all tested rank configurations with:
 uv run python -m unittest discover -s tests -v
 ```
 
-Benchmark Ring AllGather with configurable input sizes per rank:
+Benchmark any algorithm with configurable input sizes per rank (root message size for Broadcast):
 
 ```bash
 uv run torchrun --standalone --nproc-per-node=4 main.py --benchmark ring --experiment message_size --sizes 1KiB 1MiB
@@ -72,10 +81,8 @@ The interface is `run(local_input, output, *, trace=None)`, with separate,
 contiguous CPU buffers. AllGather outputs have shape `(ranks, input_elements)`.
 Broadcast outputs have shape `(input_elements,)` and receive rank zero's input.
 Preserve inputs and complete every communication request before returning.
-Use `algorithms.validation.validate_buffers` for the common input checks; Ring
-provides the working example. No benchmark, plotting, or test-runner edits are
-needed when registering another algorithm.
-The same interface supports the future Broadcast algorithms; none are implemented yet.
+Use `algorithms.validation.validate_buffers` for the common input checks. No
+benchmark, plotting, or test-runner edits are needed when registering another algorithm.
 
 Completed experiments (5 warmups and 20 trials per configuration):
 
@@ -88,6 +95,17 @@ Both used Ubuntu 26.04.1 LTS (WSL2), with 20 logical CPUs and 15.3 GiB RAM. For 
 rank-count experiment, use `--experiment rank_count --sizes 1MiB` and vary
 `--nproc-per-node`; reuse an explicit `--output` path to group the runs.
 
+Run the message-size (8 ranks) and rank-count (1 MiB; 2/4/8/16 ranks)
+experiments for all five algorithms in one session, then regenerate all
+comparison plots, from WSL or Linux:
+
+```bash
+./run_experiments.sh
+```
+
+AllGather sizes run from 1 KiB to 8 MiB per rank; Broadcast sizes run from
+1 KiB to 64 MiB. Override `TRIALS`, `WARMUPS`, or `LAUNCH` as environment variables.
+
 Generate both AllGather plots directly, without `torchrun`:
 
 ```bash
@@ -99,7 +117,7 @@ algorithm. A single-experiment PDF and its provenance stay beside the source
 measurements. Comparisons use `results/plots/<collective>/<UTC timestamp>/`.
 Use `--plot message_size` or `--plot rank_count` for one plot, `--inputs CSV [CSV ...]`
 to compare selected files, and `--plot-dir` to choose the output folder.
-Use `--collective broadcast` for future Broadcast results; AllGather is the default.
+Use `--collective broadcast` for Broadcast plots; AllGather is the default.
 For Broadcast, the size column denotes the root message size.
 
 - [Message-size plot](results/ring_allgather/message_size/2026-12-04_22-39-23_790934_UTC/allgather_message_size.pdf)

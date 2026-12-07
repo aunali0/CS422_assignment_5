@@ -1,0 +1,106 @@
+{
+  "algorithm": "Recursive Doubling AllGather",
+  "experiment_type": "rank_count",
+  "collective": "allgather",
+  "csv_file": "measurements.csv",
+  "created_at_utc": "2026-12-07T02:25:08.392473+00:00",
+  "time_unit": "seconds",
+  "input_size_unit": "bytes per rank",
+  "completion_time": "maximum elapsed algorithm-call time across ranks",
+  "runs": [
+    {
+      "started_at_utc": "2026-12-07T02:25:08.392473+00:00",
+      "finished_at_utc": "2026-12-07T02:25:08.640548+00:00",
+      "ranks": 2,
+      "input_bytes_per_rank": [
+        1048576
+      ],
+      "warmups_per_size": 5,
+      "trials_per_size": 20,
+      "row_count": 20,
+      "environment": {
+        "os": "Ubuntu 22.04.2 LTS (WSL2)",
+        "logical_cpus": 20,
+        "memory_gib": 15.5,
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.12.15",
+        "pytorch": "2.15.0+cpu",
+        "threads_per_rank": 1,
+        "backend": "gloo",
+        "device": "cpu"
+      },
+      "collective": "allgather"
+    },
+    {
+      "started_at_utc": "2026-12-07T02:25:11.519208+00:00",
+      "finished_at_utc": "2026-12-07T02:25:12.043163+00:00",
+      "ranks": 4,
+      "input_bytes_per_rank": [
+        1048576
+      ],
+      "warmups_per_size": 5,
+      "trials_per_size": 20,
+      "row_count": 20,
+      "environment": {
+        "os": "Ubuntu 22.04.2 LTS (WSL2)",
+        "logical_cpus": 20,
+        "memory_gib": 15.5,
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.12.15",
+        "pytorch": "2.15.0+cpu",
+        "threads_per_rank": 1,
+        "backend": "gloo",
+        "device": "cpu"
+      },
+      "collective": "allgather"
+    },
+    {
+      "started_at_utc": "2026-12-07T02:25:15.048570+00:00",
+      "finished_at_utc": "2026-12-07T02:25:16.631863+00:00",
+      "ranks": 8,
+      "input_bytes_per_rank": [
+        1048576
+      ],
+      "warmups_per_size": 5,
+      "trials_per_size": 20,
+      "row_count": 20,
+      "environment": {
+        "os": "Ubuntu 22.04.2 LTS (WSL2)",
+        "logical_cpus": 20,
+        "memory_gib": 15.5,
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.12.15",
+        "pytorch": "2.15.0+cpu",
+        "threads_per_rank": 1,
+        "backend": "gloo",
+        "device": "cpu"
+      },
+      "collective": "allgather"
+    },
+    {
+      "started_at_utc": "2026-12-07T02:25:20.361635+00:00",
+      "finished_at_utc": "2026-12-07T02:25:24.993951+00:00",
+      "ranks": 16,
+      "input_bytes_per_rank": [
+        1048576
+      ],
+      "warmups_per_size": 5,
+      "trials_per_size": 20,
+      "row_count": 20,
+      "environment": {
+        "os": "Ubuntu 22.04.2 LTS (WSL2)",
+        "logical_cpus": 20,
+        "memory_gib": 15.5,
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "python": "3.12.15",
+        "pytorch": "2.15.0+cpu",
+        "threads_per_rank": 1,
+        "backend": "gloo",
+        "device": "cpu"
+      },
+      "collective": "allgather"
+    }
+  ],
+  "updated_at_utc": "2026-12-07T02:25:24.993951+00:00",
+  "csv_sha256": "a40ad9156d035abb907ef2e89c111ba1d50e34e99312f28260ca971c4feb56f1"
+}

@@ -1,0 +1,198 @@
+{
+  "plot_type": "message_size",
+  "collective": "allgather",
+  "created_at_utc": "2026-12-07T02:27:20.340390+00:00",
+  "image": "allgather_message_size.pdf",
+  "aggregation": "median of per-trial maximum rank times",
+  "y_unit": "milliseconds",
+  "fixed_parameter": {
+    "ranks": 8
+  },
+  "sources": [
+    {
+      "csv": "results/recursive_doubling_allgather/message_size/2026-12-07_02-24-47_181856_UTC/measurements.csv",
+      "sha256": "680547071becaee6892e96bbd693ef48d3c59a009877794cc69d545d199b104e",
+      "metadata": "results/recursive_doubling_allgather/message_size/2026-12-07_02-24-47_181856_UTC/measurements.metadata.json"
+    },
+    {
+      "csv": "results/ring_allgather/message_size/2026-12-07_02-24-04_367320_UTC/measurements.csv",
+      "sha256": "202964213f36fcf4520e7b0d72160779c1d6e6c75689148082694f5328b7e1a8",
+      "metadata": "results/ring_allgather/message_size/2026-12-07_02-24-04_367320_UTC/measurements.metadata.json"
+    },
+    {
+      "csv": "results/swing_allgather/message_size/2026-12-07_02-25-28_396644_UTC/measurements.csv",
+      "sha256": "e5d3947addf2e282478cab1f1d29021c27202d2dde308bccfa2e4ebe812be2d9",
+      "metadata": "results/swing_allgather/message_size/2026-12-07_02-25-28_396644_UTC/measurements.metadata.json"
+    }
+  ],
+  "points": [
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1024,
+      "trial_count": 20,
+      "median_seconds": 0.001286185
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4096,
+      "trial_count": 20,
+      "median_seconds": 0.0013693095000000001
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 16384,
+      "trial_count": 20,
+      "median_seconds": 0.0015686
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 65536,
+      "trial_count": 20,
+      "median_seconds": 0.002374694
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 262144,
+      "trial_count": 20,
+      "median_seconds": 0.004719667
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.013351755
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4194304,
+      "trial_count": 20,
+      "median_seconds": 0.0401289965
+    },
+    {
+      "algorithm": "Recursive Doubling AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 8388608,
+      "trial_count": 20,
+      "median_seconds": 0.075014159
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1024,
+      "trial_count": 20,
+      "median_seconds": 0.0027944855
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4096,
+      "trial_count": 20,
+      "median_seconds": 0.00281523
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 16384,
+      "trial_count": 20,
+      "median_seconds": 0.002831997
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 65536,
+      "trial_count": 20,
+      "median_seconds": 0.0038316870000000003
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 262144,
+      "trial_count": 20,
+      "median_seconds": 0.0052695095
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0128497825
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4194304,
+      "trial_count": 20,
+      "median_seconds": 0.042611774500000005
+    },
+    {
+      "algorithm": "Ring AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 8388608,
+      "trial_count": 20,
+      "median_seconds": 0.07980035399999999
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1024,
+      "trial_count": 20,
+      "median_seconds": 0.0016430835
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4096,
+      "trial_count": 20,
+      "median_seconds": 0.0016161485
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 16384,
+      "trial_count": 20,
+      "median_seconds": 0.0018695959999999998
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 65536,
+      "trial_count": 20,
+      "median_seconds": 0.0026902905000000003
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 262144,
+      "trial_count": 20,
+      "median_seconds": 0.004416301
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.011100377500000001
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 4194304,
+      "trial_count": 20,
+      "median_seconds": 0.038486446
+    },
+    {
+      "algorithm": "Swing AllGather",
+      "ranks": 8,
+      "input_bytes_per_rank": 8388608,
+      "trial_count": 20,
+      "median_seconds": 0.0752978825
+    }
+  ]
+}

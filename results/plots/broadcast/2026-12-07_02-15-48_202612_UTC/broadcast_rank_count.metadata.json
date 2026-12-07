@@ -1,0 +1,81 @@
+{
+  "plot_type": "rank_count",
+  "collective": "broadcast",
+  "created_at_utc": "2026-12-07T02:15:48.202612+00:00",
+  "image": "broadcast_rank_count.pdf",
+  "aggregation": "median of per-trial maximum rank times",
+  "y_unit": "milliseconds",
+  "fixed_parameter": {
+    "input_bytes_per_rank": 1048576
+  },
+  "sources": [
+    {
+      "csv": "results/binary_tree_broadcast/rank_count/2026-12-07_02-14-53_063086_UTC/measurements.csv",
+      "sha256": "99ccc0467228735c01dc8e782539d9b445a821cf6752feecec19d70b57cfc3bf",
+      "metadata": "results/binary_tree_broadcast/rank_count/2026-12-07_02-14-53_063086_UTC/measurements.metadata.json"
+    },
+    {
+      "csv": "results/binomial_tree_broadcast/rank_count/2026-12-07_02-15-31_122224_UTC/measurements.csv",
+      "sha256": "90c85ebc683b7c3315fc6fd1d3a71b4db31fe9916dc56566079322826627f25b",
+      "metadata": "results/binomial_tree_broadcast/rank_count/2026-12-07_02-15-31_122224_UTC/measurements.metadata.json"
+    }
+  ],
+  "points": [
+    {
+      "algorithm": "Binary Tree Broadcast",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0009655880000000001
+    },
+    {
+      "algorithm": "Binary Tree Broadcast",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.001131047
+    },
+    {
+      "algorithm": "Binary Tree Broadcast",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0023979129999999998
+    },
+    {
+      "algorithm": "Binary Tree Broadcast",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0044164124999999995
+    },
+    {
+      "algorithm": "Binomial Tree Broadcast",
+      "ranks": 2,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0010097805
+    },
+    {
+      "algorithm": "Binomial Tree Broadcast",
+      "ranks": 4,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0017005135
+    },
+    {
+      "algorithm": "Binomial Tree Broadcast",
+      "ranks": 8,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.0026635795
+    },
+    {
+      "algorithm": "Binomial Tree Broadcast",
+      "ranks": 16,
+      "input_bytes_per_rank": 1048576,
+      "trial_count": 20,
+      "median_seconds": 0.005058923
+    }
+  ]
+}

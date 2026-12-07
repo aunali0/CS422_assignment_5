@@ -1,4 +1,4 @@
-"""Check registered algorithms across ranks and verify Ring's transfer trace."""
+"""Check every registered AllGather and Broadcast across ranks; verify Ring's trace."""
 
 import os
 import subprocess

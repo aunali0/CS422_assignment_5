@@ -3,6 +3,8 @@
 import torch
 import torch.distributed as dist
 
+from tracing import TraceRecorder, format_transfer, tensor_preview
+
 from .validation import validate_buffers
 
 
@@ -12,7 +14,16 @@ def swing_peer(rank: int, step: int, size: int) -> int:
     return (rank + distance) % size if rank % 2 == 0 else (rank - distance) % size
 
 
-def swing_allgather(local_input: torch.Tensor, output: torch.Tensor, *, trace=None) -> None:
+def swing_allgather(
+    local_input: torch.Tensor, output: torch.Tensor, *, trace: TraceRecorder | None = None
+) -> None:
+    """Gather equal-sized CPU inputs into a rank-ordered output buffer.
+
+    Like recursive doubling, each of the log2(p) rounds doubles the blocks a rank
+    holds, but peers alternate direction with distances 1, 1, 3, 5, 11, ...
+    Held blocks are not contiguous, so each block is sent as its own message
+    directly from and into its rank-ordered row, avoiding pack/unpack copies.
+    """
     rank = dist.get_rank()
     size = dist.get_world_size()
     if size & (size - 1):
@@ -20,18 +31,28 @@ def swing_allgather(local_input: torch.Tensor, output: torch.Tensor, *, trace=No
     validate_buffers(local_input, output, (size, local_input.numel()))
 
     output[rank].copy_(local_input)
+    rounds = size.bit_length() - 1
+    if trace is not None:
+        trace.record(0, "Initial inputs (block numbers identify the original rank)",
+                     f"block {rank} = {tensor_preview(local_input)}")
     if size == 1 or local_input.numel() == 0:
+        if trace is not None:
+            trace.record(1, "Complete", "No transfers needed: single rank or empty input.")
         return
 
     held = [[r] for r in range(size)]  # held[r] = blocks rank r has, computed locally
-    for step in range(size.bit_length() - 1):
+    for step in range(rounds):
         peer = swing_peer(rank, step, size)
-        send_buffer = output.index_select(0, torch.tensor(held[rank]))
-        receive_blocks = torch.tensor(held[peer])
-        receive_buffer = torch.empty((len(held[peer]), local_input.numel()), dtype=output.dtype)
-        recv = dist.irecv(receive_buffer, src=peer)
-        send = dist.isend(send_buffer, dst=peer)
-        recv.wait()
-        send.wait()
-        output.index_copy_(0, receive_blocks, receive_buffer)
+        # Held blocks are not contiguous, so transfer each block straight into its
+        # rank-ordered row; both sides post blocks in the same sorted order.
+        requests = [dist.irecv(output[block], src=peer) for block in held[peer]]
+        requests += [dist.isend(output[block], dst=peer) for block in held[rank]]
+        for request in requests:
+            request.wait()
+        if trace is not None:
+            trace.record(step + 1, f"Round {step + 1}/{rounds}", "; ".join((
+                format_transfer("send", peer, output[held[rank]], block=held[rank]),
+                format_transfer("receive", peer, output[held[peer]], block=held[peer]),
+                f"have {sorted(held[rank] + held[peer])}",
+            )))
         held = [sorted(held[q] + held[swing_peer(q, step, size)]) for q in range(size)]
